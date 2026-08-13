@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
+    
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Project Archive</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" onclick="showSection('add-project')">
+                            <i class="fas fa-plus-circle"></i> Add Project
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('view-records')">
+                            <i class="fas fa-list-alt"></i> View Records
+                        </a>
+                    </li>
+                </ul>
+                <ul class="sidebar-bottom">
+                    <li>
+                        <a href="/logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h1>Dashboard</h1>
+            </header>
+
+            <section id="add-project" class="dashboard-section active">
+                <h2>Add a New Project</h2>
+                <form class="project-form" id="addProjectForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg">Reg.no</label>
+                            <input type="text" id="reg" name="reg_no" required 
+                                   pattern="[0-9]{0,20}" 
+                                   title="Registration number must contain only digits, up to a maximum of 20."
+                                maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="student">Student Name</label>
+                            <input type="text" id="student" name="student_name" required 
+                                   pattern="[A-Za-z\s]+" 
+                                   title="Student Name must contain only letters and spaces.">
+                        </div>
+                    </div>
+            
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="class">Class</label>
+                            <select id="class" name="student_class" required>
+                                <option value="">Select Class</option>
+                                <option value="MSc.IT">MSc.IT</option>
+                                <option value="MSc.DA">MSc.DA</option>
+                                <option value="MSc.CY">MSc.CY</option>
+                                <option value="M.Tech">M.Tech</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="batch">Batch</label>
+                            <input type="text" id="batch" name="batch" required 
+                                   pattern="\d{4} (January|February|March|April|May|June|July|August|September|October|November|December)" 
+                                   title="Batch must be in the format YYYY MonthName (e.g., 2025 April )">
+                        </div>
+                    </div>
+            
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" name="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="III">III</option>
+                                <option value="IV">IV</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Mini">Mini</option>
+                                <option value="Major">Major</option>
+                                <option value="Internship">Internship</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="title">Project Title</label>
+                        <input type="text" id="title" name="title" required maxlength="150">
+                    </div>
+            
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="5" required minlength="5"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        
+                        <div class="form-group">
+                            <label for="guide">Guide Name</label>
+                            <input type="text" id="guide" name="guide_name" required
+                                   pattern="[A-Za-z\s.]+"
+                                   title="Guide Name must contain only letters, spaces, and periods.">
+                        </div>
+                    </div>
+            
+                    <button type="submit" class="btn btn-primary">Submit Project</button>
+                </form>
+            </section>
+
+            <section id="view-records" class="dashboard-section hidden">
+                <h2>View All Records</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" onkeyup="searchProjects()" placeholder="Search...">
+                    <select id="yearSortSelect" onchange="searchProjects()">
+                        <option value="desc">Year:Descending</option>
+                        <option value="asc">Year:Ascending</option>
+                    </select>
+                </div>
+                
+                <div class="records-scroll-box">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>Project Title</th>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th>Year</th> 
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                </section>
+        </main>
+    </div>
+    
+</body>
+</html>

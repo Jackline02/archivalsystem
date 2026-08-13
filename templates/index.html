@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Project Archive</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="index-page">
+
+<header class="university-banner">
+    <h1>MANONMANIAM SUNDARANAR UNIVERSITY</h1>
+    <h2>Reaccredited with 'A+' Grade(CGPA 3.46 Out of 4.0) by NAAC(4th Cycle)</h2>
+    <h3>Tirunelveli-627012, Tamilnadu, India</h3>
+</header>
+<div class="program-header">
+    <div class="header-content">
+        <h1>CENTER FOR INFORMATION TECHNOLOGY AND ENGINEERING</h1>
+        <p>Student Projects Archive </p>
+    </div>
+</div>
+<div class="container">
+    <header>
+        <h1>Student Projects Archive</h1>
+        <p> Hub for organizing and showcasing student projects.</p>
+    </header>
+    <main>
+        <div class="options">
+            <a href="{{ url_for('login') }}" class="button primary">Sign In</a>
+            <a href="{{ url_for('signup') }}" class="button secondary">Sign Up</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

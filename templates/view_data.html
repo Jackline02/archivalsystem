@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>User Table</h1>
+    <ul>
+        {% for user in users %}
+        <li>ID: {{ user.id }} - Username: {{ user.username }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h1>Project Table</h1>
+    <ul>
+        {% for project in projects %}
+        <li>ID: {{ project.id }} - Title: {{ project.title }} - Student: {{ project.student_name }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

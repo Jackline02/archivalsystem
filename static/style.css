@@ -1,0 +1,746 @@
+/* --- Global Styles --- */
+/* --- Global Styles --- */
+/* ... existing styles in your file ... */
+
+/* Styles for the index page header */
+.university-banner {
+    /* Background and text styling for the top bar */
+    background-color: #f5ea5a; /* Deep blue background for high contrast */
+    color: #100f0f;
+    padding: 10px 0;
+    text-align: center;
+    width: 100%;
+    /* Ensure it's static at the very top */
+    position: absolute; /* Use absolute/fixed if you need it outside the flex container */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensure it's above all other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.university-banner h1 {
+    margin: 0;
+    font-size: 3em; 
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 120px;
+}
+
+.header-content {
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(6px);
+    padding: 10px 30px;
+    border-radius: 8px;
+    border: 5px solid rgba(255, 255, 255, .12);
+    text-align: center;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    font-size: 28px;
+}
+
+.header-content p {
+    margin: 6px 0;
+    font-size: 25px;
+    color: rgba(255, 255, 255, .8);
+}
+
+/* Background image for the index page */
+
+
+/* Background image for the index page */
+body.index-page {
+    background-image: url('ind.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Keep font family */
+    color: #333; /* Keep text color */
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* New CSS for the login page */
+.login-container, .signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding: 1rem 2rem; 
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+    /* ADDED: Creates 50 pixels of space above the container */
+   
+}
+
+.login-box, .signup-box {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    width: 100%;
+}
+
+.login-heading, .signup-heading {
+    font-size: 2.2rem;
+    color: #1a237e;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.login-subheading, .signup-subheading {
+    color: #6c757d;
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    color: #343a40;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: #adb5bd;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.login-button, .signup-button {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: #1a237e;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.login-button:hover, .signup-button:hover {
+    background-color: #0d123c;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+
+.forgot-password a, .signup-link a, .login-link a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover, .signup-link a:hover, .login-link a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.signup-link, .login-link {
+    margin-top: 1.5rem;
+    color: #6c757d;
+}
+
+/* Background image for login/signup pages */
+body.login-page, body.signup-page {
+    background-image: url('log.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover; 
+}
+
+
+/* ... existing styles for other pages, etc. ... */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #8ab2ed;
+    color: #333;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+}
+
+/* --- Landing and Login Page Styles --- */
+.form-toggle {
+    text-align: center;
+    margin-top: 15px;
+}
+.form-toggle p {
+    margin-bottom: 5px;
+    color: #777;
+}
+.form-toggle button {
+    background: none;
+    color: #4CAF50; /* Changed to a more vibrant green */
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    text-decoration: underline;
+}
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 60px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 450px;
+    box-sizing: border-box;
+    backdrop-filter: blur(5px);
+    margin-top: 60px;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 400px;
+    max-width: 450px;
+    padding: 40px
+}
+
+header h1 {
+    font-size: 3em;
+    color:#0d123c;
+    margin-bottom: 0.1em;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 3em;
+}
+
+.options, .input-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color:#0d123c;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.button, .btn {
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.button.primary, .btn.btn-primary {
+    background-color: #0d123c;
+    color: #ffffff;
+    border: 2px solid #0d123c;
+}
+
+.button.secondary {
+    background-color: #ffffff;
+    color: #0d123c;
+    border: 2px solid #0d123cFF;
+}
+
+.button:hover, .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.button.primary:hover {
+    background-color: #0d123c;
+}
+
+.button.secondary:hover {
+    background-color: #f0f8ff;
+}
+
+/* --- General Body and Layout --- */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fcfcfd; /* Light gray background */
+    color: #faf4f4;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+/* --- Dashboard Main Container --- */
+.dashboard-container {
+    display: flex;
+    width: 100%; /* Increased width for more space */
+    background-color: #ffffff;
+    background-image: url(da.jpg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover; 
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    min-height: 100vh; /* Taller dashboard */
+    overflow: hidden;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+    width: 250px;
+     /* Deep blue background */
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    color: #c5cbe8; /* Lighter blue for links */
+    text-decoration: none;
+    padding: 18px 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: #3f51b5; /* Hover/active state color */
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+.sidebar-nav a i {
+    margin-right: 20px;
+    font-size: 1.4em;
+}
+
+/* --- Main Content Area --- */
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-header {
+    border-bottom: 2px solid #eef1f6;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+.content-header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #ede8e8;
+    margin: 0;
+}
+
+.dashboard-section {
+    display: none;
+}
+
+.dashboard-section.active {
+    display: block;
+}
+
+/* --- Forms Styling --- */
+/* Style for the container that holds two fields side by side */
+.form-row {
+    display: flex;
+    gap: 20px; /* Creates space between the form groups */
+    margin-bottom: 20px; /* Adds space below the row */
+}
+
+/* Make each form group inside the row take up half the space */
+.form-row .form-group {
+    flex: 1; /* Allows each child to grow equally */
+}
+
+/* Style for all form groups to add consistent spacing */
+.project-form .form-group {
+    margin-bottom: 25px;
+}
+
+.project-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f3efef;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    /* The key change: remove fixed width */
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 1em;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.project-form textarea {
+    resize: vertical;
+}
+
+/* Style for the single-column fields */
+.full-width input,
+.full-width textarea,
+.full-width select {
+    width: 100%; /* Explicitly set full width for single-column items */
+}
+
+.btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007BFF;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* --- Table and Records Styling --- */
+
+/* 1. Scrolling Container */
+.records-scroll-box {
+    max-height: 70vh; /* Sets the maximum height before scrolling starts */
+    overflow-y: auto; /* Enables vertical scrolling */
+    
+    /* Themeing to match your dashboard */
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* 2. Table Header for Sticky Scrolling */
+.records-table th {
+    position: sticky; /* Makes the header "stick" */
+    top: 0; /* Sticks it to the top of the records-scroll-box */
+    z-index: 10;
+    
+    /* Themeing to match your dashboard */
+    background-color: #1A237E; 
+    color: #ffffff;
+    text-align: left;
+    padding: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 3. General Table Styles (Important for layout) */
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0; /* Prevents unwanted space at the top of the scrollable area */
+}
+
+/* 4. Table Row/Cell Styling (Ensure text is visible) */
+.records-table td {
+    color: #f0f0f0; /* Light text color for dark background */
+    text-align: left;
+    padding: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.records-table tbody tr:hover {
+    background-color: rgba(63, 81, 181, 0.6); /* Subtle hover effect */
+}
+
+
+
+
+
+
+.records-table tbody tr:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+
+.status-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.status-tag.in-progress {
+    background-color: #e0f2f1;
+    color: #00796b;
+}
+
+.status-tag.completed {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-tag.archived {
+    background-color: #fbe9e7;
+    color: #d84315;
+}
+
+.action-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #42a5f5;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #2196f3;
+}
+/* Add to your style.css file */
+.action-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+
+.view-btn {
+    background-color: #3f51b5;
+    color: white;
+}
+
+
+.edit-btn {
+    background-color: #ff9800; /* Orange color for Edit */
+    color: white;
+}
+
+.delete-btn {
+    background-color: #f44336; /* Red color for Delete */
+    color: white;
+}
+
+/* --- Search Bar Styling --- */
+.search-container {
+    margin-bottom: 30px;
+}
+
+.search-container {
+    /* Use flexbox to align the input and select side-by-side */
+    display: flex;
+    gap: 15px; /* Space between the search bar and the dropdown */
+    margin-bottom: 25px; /* Space below the search container */
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    align-items: center; /* Vertically align items */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Soft shadow */
+}
+
+/* Style for the Search Input Field */
+#searchInput {
+    /* Take up most of the space */
+    flex-grow: 1; 
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #333;
+    background-color: white;
+    box-shadow: none; /* Remove conflicting inner shadow from old styles */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#searchInput:focus {
+    border-color: #007bff; /* Highlight color on focus */
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Style for the Sorting Dropdown */
+#yearSortSelect {
+    /* Ensure it doesn't grow and keeps a specific look */
+    flex-grow: 0;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+#yearSortSelect:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* --- Media Query for Mobile Responsiveness (Good Practice) --- */
+@media (max-width: 768px) {
+    .search-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    #searchInput,
+    #yearSortSelect {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+.details-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.details-container h2 {
+    text-align: center;
+    color: #050505;
+    margin-bottom: 20px;
+}
+.details-grid {
+    display: grid;
+    /* This sets the first column to a fixed width and the second to fill the remaining space */
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+    color: #0c0c0c;
+}
+.details-grid .grid-item {
+    display: flex;
+    align-items: center; /* Vertically aligns text in the middle */
+}
+.details-grid strong {
+    color: #0c0c0c;
+}
+.full-row {
+    grid-column: 1 / -1;
+}
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+}
+.viewing{
+    background-image: url(da.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover; 
+}

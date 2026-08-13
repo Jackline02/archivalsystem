@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Project Archive</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="{{ url_for('dashboard') }}" onclick="showSection('add-project')">
+                            <i class="fas fa-plus-circle"></i> Add Project
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('dashboard') }}" onclick="showSection('view-records')">
+                            <i class="fas fa-list-alt"></i> View Records
+                        </a>
+                    </li>
+                </ul>
+                <ul class="sidebar-bottom">
+                    <li>
+                        <a href="/logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="content-header">
+                <h1>Edit Project Details</h1>
+            </header>
+
+            <section id="edit-project" class="dashboard-section active">
+                <form class="project-form" id="editProjectForm">
+                    <input type="hidden" id="projectId" name="projectId" value="{{ project.id }}">
+                
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg_no">Reg.no</label>
+                            <input type="text" id="reg_no" name="reg_no" value="{{ project.reg_no }}" required
+                                   pattern="[0-9]{0,20}" 
+                                   title="Registration number must not exceed 20 digits."
+                                 
+                                   maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="student_name">Student Name</label>
+                            <input type="text" id="student_name" name="student_name" value="{{ project.student_name }}" required
+                                   pattern="[A-Za-z\s]+" 
+                                   title="Student Name must contain only letters and spaces.">
+                        </div>
+                    </div>
+                
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student_class">Class</label>
+                            <select id="student_class" name="student_class" required>
+                                <option value="MSc.IT" {% if project.student_class == 'MSc.IT' %}selected{% endif %}>MSc.IT</option>
+                                <option value="MSc.DA" {% if project.student_class == 'MSc.DA' %}selected{% endif %}>MSc.DA</option>
+                                <option value="MSc.CY" {% if project.student_class == 'MSc.CY' %}selected{% endif %}>MSc.CY</option>
+                                <option value="M.Tech" {% if project.student_class == 'M.Tech' %}selected{% endif %}>M.Tech</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="batch">Batch</label>
+                            <input type="text" 
+                                   id="batch" 
+                                   name="batch" 
+                                   required 
+                                   value="{{ project.batch }}"
+                                   placeholder="e.g., 2024 april"
+                                   pattern="\d{4} (January|February|March|April|May|June|July|August|September|October|November|December)" 
+                                   title="Batch must be in the format YYYY MonthName (e.g., 2025 April )">
+                        </div>
+                    </div>
+                
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" name="semester" required>
+                                <option value="III" {% if project.semester == 'III' %}selected{% endif %}>III</option>
+                                <option value="IV" {% if project.semester == 'IV' %}selected{% endif %}>IV</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="Mini" {% if project.category == 'Mini' %}selected{% endif %}>Mini</option>
+                                <option value="Major" {% if project.category == 'Major' %}selected{% endif %}>Major</option>
+                                <option value="Internship" {% if project.category == 'Internship' %}selected{% endif %}>Internship</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="title">Project Title</label>
+                        <input type="text" id="title" name="title" value="{{ project.title }}" required maxlength="150">
+                    </div>
+                
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="5" required minlength="5">{{ project.description }}</textarea>
+                    </div>
+                
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guide_name">Guide Name</label>
+                            <input type="text" id="guide_name" name="guide_name" value="{{ project.guide_name }}" required
+                                   pattern="[A-Za-z\s.]+"
+                                   title="Guide Name must contain only letters, spaces, and periods.">
+                        </div>
+                    </div>
+                
+                    <button type="submit" class="btn btn-primary">Update Project</button>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script>
+        document.getElementById('editProjectForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevents the default form submission
+    
+            const form = event.target;
+            const formData = new FormData(form);
+            const jsonData = {};
+            
+            // Use a consistent variable for the projectId
+            const projectId = formData.get('projectId');
+            
+            // Loop through form data, excluding the projectId
+            formData.forEach((value, key) => {
+                if (key !== 'projectId') {
+                    jsonData[key] = value;
+                }
+            });
+    
+            fetch(`/edit_project/${projectId}`, {
+                method: 'PUT', // Changed to PUT to match the Flask route
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(jsonData),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Project updated successfully!');
+                    // Redirect back to the view records page on success
+                    window.location.href = "{{ url_for('dashboard') }}#view-records";
+                } else {
+                    alert('Error updating project: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+    </script>
+    
+</body>
+</html>

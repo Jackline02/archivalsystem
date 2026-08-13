@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="signup-page">
+    <div class="signup-container">
+        <div class="signup-box">
+            <h1 class="signup-heading">Create Your Account</h1>
+            <p class="signup-subheading">Get started with student project archival system.</p>
+            
+            <form action="{{ url_for('signup') }}" method="post">
+                {{ form.hidden_tag() }}
+                
+                <div class="input-group">
+                    <label for="username">{{ form.username.label }}</label>
+                    {{ form.username(class="form-control", placeholder="Choose a username") }}
+                    {% for error in form.username.errors %}
+                        <p class="error-message" style="color: red;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">{{ form.password.label }}</label>
+                    {{ form.password(class="form-control", placeholder="Create a password") }}
+                    {% for error in form.password.errors %}
+                        <p class="error-message" style="color: rgb(255, 0, 0);">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirm_password">{{ form.confirm_password.label }}</label>
+                    {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+                    {% for error in form.confirm_password.errors %}
+                        <p class="error-message" style="color: rgb(255, 0, 0);">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <button type="submit" class="signup-button">Sign Up</button>      
+            </form>
+            
+            <div class="login-link">
+                Already have an account? <a href="{{ url_for('login') }}">Log In</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
